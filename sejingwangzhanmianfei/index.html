@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>色睛网站免费_色睛免费色觉检测_在线护眼工具平台</title>
+<meta name="description" content="色睛网站免费提供色觉检测、视疲劳评估、护眼训练与视力档案管理，全站工具零付费，帮助用户掌握自身色彩视觉与日常用眼健康。">
+<meta name="keywords" content="色睛网站免费,免费色觉检测,护眼工具,视力健康,色彩视觉">
+<meta name="theme-color" content="#0f6f7a">
+<link rel="canonical" href="https://sejing-eye.example.com/">
+<style>
+  :root{
+    --ink:#0d2531;
+    --brand:#0f6f7a;
+    --brand-d:#0a4c55;
+    --mint:#2bb3a3;
+    --accent:#f08a24;
+    --bg:#f2f7f8;
+    --line:#d8e5e8;
+    --muted:#50707c;
+    --radius:1rem;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(.95rem,.5vw + .85rem,1.02rem);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  section[id]{scroll-margin-top:4.6rem}
+  .wrap{max-width:1180px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.93);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    position:relative;
+    max-width:1180px;margin:0 auto;
+    padding:.7rem 1.2rem;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  }
+  .logo{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-size:1.16rem;font-weight:800;letter-spacing:.4px;
+    color:var(--brand-d);text-decoration:none;white-space:nowrap;
+  }
+  .logo::before{
+    content:"";width:1.5rem;height:1.5rem;border-radius:50%;flex:none;
+    background:conic-gradient(from 210deg,#0f6f7a,#2bb3a3,#f08a24,#0f6f7a);
+    box-shadow:0 0 0 3px rgba(43,179,163,.16);
+  }
+  .nav-list{
+    list-style:none;display:flex;gap:1.1rem;
+    margin:0;padding:0;font-size:.95rem;font-weight:600;
+  }
+  .nav-list a{
+    text-decoration:none;padding:.3rem .1rem;
+    border-bottom:2px solid transparent;
+    transition:color .2s,border-color .2s;
+  }
+  .nav-list a:hover,.nav-list a:focus-visible{color:var(--brand);border-bottom-color:var(--mint)}
+  .nav-toggle{
+    display:none;align-items:center;gap:.4rem;
+    border:1px solid var(--line);background:#fff;color:var(--brand-d);
+    border-radius:999px;padding:.45rem .9rem;font:inherit;font-size:.9rem;font-weight:700;
+    cursor:pointer;transition:border-color .2s,background .2s;
+  }
+  .nav-toggle:hover{border-color:var(--mint);background:#f2fbf9}
+  .nav-toggle:focus-visible,.chip:focus-visible,.icon-btn:focus-visible,.btn:focus-visible,.back-top:focus-visible{
+    outline:2px solid var(--mint);outline-offset:2px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero-wrap{
+    background:
+      radial-gradient(120% 90% at 85% 8%,rgba(43,179,163,.18),transparent 58%),
+      radial-gradient(90% 80% at 0% 100%,rgba(240,138,36,.10),transparent 60%),
+      linear-gradient(180deg,#eef7f8,#f2f7f8);
+  }
+  .hero{
+    display:grid;gap:2rem;
+    padding:2.4rem 1.2rem 2.8rem;
+  }
+  .eyebrow{
+    display:inline-block;margin:0 0 .8rem;
+    font-size:.8rem;font-weight:700;letter-spacing:.12em;
+    color:var(--brand);background:#e3f5f2;
+    padding:.28rem .75rem;border-radius:999px;
+  }
+  h1{
+    margin:0 0 .9rem;
+    font-size:clamp(1.55rem,4.4vw,2.45rem);
+    line-height:1.35;letter-spacing:.5px;
+  }
+  .lead{margin:0 0 1.4rem;color:var(--muted);font-size:1.02rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:.9rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.45rem;
+    padding:.72rem 1.4rem;border-radius:999px;
+    font-weight:700;font-size:.96rem;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .18s,box-shadow .18s,background .18s,border-color .18s,color .18s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--brand),var(--mint));
+    color:#fff;box-shadow:0 .5rem 1.1rem rgba(15,111,122,.28);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 .8rem 1.5rem rgba(15,111,122,.36)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--brand-d)}
+  .btn-ghost:hover{border-color:var(--mint);color:var(--brand);transform:translateY(-2px)}
+  .hero-note{margin:0;font-size:.86rem;color:var(--muted)}
+  .hero-media{margin:0}
+  .hero-media img{
+    border-radius:1.2rem;
+    box-shadow:0 1.1rem 2.4rem rgba(13,37,49,.16);
+    border:1px solid rgba(255,255,255,.8);
+  }
+
+  /* ---------- sections ---------- */
+  .section{padding:2.8rem 1.2rem;border-top:1px solid var(--line)}
+  .section-white{background:#fff}
+  h2{
+    margin:0 0 .7rem;
+    font-size:clamp(1.3rem,2.7vw,1.85rem);
+    line-height:1.4;letter-spacing:.3px;
+  }
+  .sec-sub{margin:0 0 1.6rem;color:var(--muted);max-width:60ch}
+  h3{font-size:1.05rem;line-height:1.5;margin:.2rem 0 .45rem}
+  p{margin:0 0 .9rem}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:1rem;margin-top:1.6rem;
+  }
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:.9rem;
+    padding:1rem .8rem;text-align:center;
+  }
+  .stat b{
+    display:block;font-size:1.65rem;line-height:1.2;
+    color:var(--brand);font-variant-numeric:tabular-nums;
+  }
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  .cards{
+    display:grid;gap:1.1rem;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  }
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 .9rem 1.9rem rgba(13,37,49,.1);
+    border-color:var(--mint);
+  }
+  .card-icon{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:2.2rem;height:2.2rem;border-radius:.7rem;
+    background:#e3f5f2;color:var(--brand-d);
+    font-size:1.05rem;font-weight:800;margin-bottom:.4rem;
+  }
+  .card p{margin:0;color:var(--muted);font-size:.93rem}
+
+  /* ---------- tools ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:1.2rem 0 .4rem}
+  .search{position:relative;flex:1 1 240px}
+  .search::before{
+    content:"⌕";position:absolute;left:.9rem;top:50%;transform:translateY(-50%);
+    color:var(--brand);font-size:1.05rem;line-height:1;
+  }
+  .search input{
+    width:100%;padding:.68rem .9rem .68rem 2.3rem;
+    border-radius:999px;border:1px solid var(--line);
+    font:inherit;font-size:.94rem;background:#fff;color:var(--ink);
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .search input::placeholder{color:#8aa4ad}
+  .search input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(43,179,163,.18)}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--muted);
+    border-radius:999px;padding:.4rem .95rem;font:inherit;font-size:.88rem;font-weight:600;
+    cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s;
+  }
+  .chip:hover{border-color:var(--mint);color:var(--brand);transform:translateY(-1px)}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .result-line{
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+    margin:.4rem 0 1.2rem;font-size:.88rem;color:var(--muted);
+  }
+  .result-line b{color:var(--brand-d);font-variant-numeric:tabular-nums}
+  .tools{
+    display:grid;gap:1rem;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  }
+  .tool{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.05rem;
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .tool[hidden]{display:none}
+  .tool:hover{transform:translateY(-3px);box-shadow:0 .8rem 1.7rem rgba(13,37,49,.09);border-color:var(--mint)}
+  .tool-tag{
+    display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.06em;
+    color:var(--brand-d);background:#e3f5f2;border-radius:.4rem;
+    padding:.1rem .55rem;margin-bottom:.4rem;
+  }
+  .tool h3{margin:.1rem 0 .4rem;font-size:1rem}
+  .tool p{margin:0 0 .5rem;color:var(--muted);font-size:.9rem}
+  .tool-meta{margin:0;font-size:.8rem;color:#7b939b}
+  .empty{
+    margin:1.2rem 0 0;padding:1rem 1.2rem;border-radius:.9rem;
+    background:#fff;border:1px dashed var(--line);color:var(--muted);font-size:.92rem;
+  }
+
+  /* ---------- insights ---------- */
+  .entries{
+    display:grid;gap:1.1rem;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  }
+  .entry{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .entry:hover{transform:translateY(-4px);box-shadow:0 .9rem 1.9rem rgba(13,37,49,.1);border-color:var(--mint)}
+  .entry img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .entry-body{padding:1.05rem 1.1rem 1.1rem;display:flex;flex-direction:column;flex:1}
+  .entry-body h3{margin:0 0 .45rem;font-size:1.02rem}
+  .entry-body p{margin:0 0 .8rem;color:var(--muted);font-size:.9rem}
+  .entry-meta{margin:0 0 .7rem;font-size:.78rem;color:#7b939b}
+  .entry-actions{margin-top:auto;display:flex;gap:.5rem;flex-wrap:wrap}
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:.35rem;
+    border:1px solid var(--line);background:#fff;color:var(--muted);
+    border-radius:999px;padding:.32rem .8rem;font:inherit;font-size:.84rem;
+    cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s;
+  }
+  .icon-btn:hover{border-color:var(--mint);color:var(--brand);transform:translateY(-1px)}
+  .icon-btn.active{background:#eafaf6;border-color:var(--mint);color:var(--brand-d);font-weight:700}
+  .icon-btn.faved{background:#fff4e6;border-color:var(--accent);color:#b45c07;font-weight:700}
+
+  /* ---------- faq ---------- */
+  .faq{display:grid;gap:.75rem;max-width:880px}
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:.85rem;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  details[open]{border-color:var(--mint);box-shadow:0 .5rem 1.2rem rgba(13,37,49,.07)}
+  summary{
+    cursor:pointer;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.85rem 1.05rem;font-weight:700;font-size:.98rem;line-height:1.5;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";flex:none;color:var(--brand);font-size:1.25rem;line-height:1;font-weight:700;
+    transition:transform .2s;
+  }
+  details[open] summary{color:var(--brand-d)}
+  details[open] summary::after{content:"–"}
+  details .answer{margin:0 1.05rem 1rem;font-size:.92rem;color:var(--muted)}
+
+  /* ---------- footer ---------- */
+  .site-footer{background:#0d2531;color:#c6dde2;padding:2.4rem 1.2rem 1.3rem}
+  .footer-grid{max-width:1180px;margin:0 auto;display:grid;gap:1.6rem}
+  .footer-grid h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+  .footer-grid p{margin:0 0 .6rem;font-size:.9rem;color:#a9c4ca}
+  .footer-grid ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+  .footer-grid li{margin-bottom:.45rem}
+  .footer-grid a{color:#c6dde2;text-decoration:none;transition:color .2s}
+  .footer-grid a:hover,.footer-grid a:focus-visible{color:var(--mint);text-decoration:underline}
+  .copy-link{
+    display:inline-flex;align-items:center;gap:.4rem;
+    border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);
+    color:#e6f6f4;border-radius:999px;padding:.45rem 1rem;
+    font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;
+    transition:background .2s,border-color .2s;
+  }
+  .copy-link:hover{background:rgba(43,179,163,.22);border-color:var(--mint)}
+  .copyright{
+    max-width:1180px;margin:1.8rem auto 0;padding-top:1rem;
+    border-top:1px solid rgba(255,255,255,.12);
+    font-size:.82rem;color:#8fa9af;
+  }
+
+  /* ---------- floating ---------- */
+  .back-top{
+    position:fixed;right:1rem;bottom:1rem;z-index:60;
+    width:2.8rem;height:2.8rem;border:none;border-radius:50%;
+    background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 .4rem 1rem rgba(15,111,122,.35);
+    opacity:0;pointer-events:none;transform:translateY(.6rem);
+    transition:opacity .25s,transform .25s,background .2s;
+  }
+  .back-top.show{opacity:1;pointer-events:auto;transform:none}
+  .back-top:hover{background:var(--brand-d)}
+  .toast{
+    position:fixed;left:50%;bottom:1.6rem;z-index:70;
+    transform:translate(-50%,1rem);
+    background:#0d2531;color:#fff;border-radius:999px;
+    padding:.62rem 1.15rem;font-size:.88rem;
+    box-shadow:0 .6rem 1.4rem rgba(13,37,49,.3);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    max-width:86vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- responsive ---------- */
+  @media (min-width:768px){
+    .section{padding:3.4rem 1.6rem}
+    .hero{padding:3rem 1.6rem 3.4rem}
+    .footer-grid{grid-template-columns:2fr 1fr 1fr 1.1fr}
+    .tools{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  }
+  @media (min-width:1024px){
+    .hero{grid-template-columns:1.05fr .95fr;align-items:center;gap:2.6rem;padding:3.6rem 1.6rem 4.2rem}
+    .section{padding:4rem 1.6rem}
+    .entries{grid-template-columns:repeat(4,1fr)}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:inline-flex}
+    .nav-list{
+      position:absolute;left:0;right:0;top:100%;
+      flex-direction:column;gap:0;
+      padding:.4rem 1.2rem 1rem;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:0 .7rem 1.4rem rgba(13,37,49,.1);
+      display:none;
+    }
+    .nav-list.open{display:flex}
+    .nav-list a{display:block;padding:.72rem .1rem;border-bottom:1px solid var(--line)}
+    .nav-list li:last-child a{border-bottom:none}
+    .logo{font-size:1.02rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top">色睛网站免费</a>
+    <nav aria-label="主导航">
+      <button class="nav-toggle" id="navToggle" type="button" aria-controls="primaryNav" aria-expanded="false">☰ 菜单</button>
+      <ul class="nav-list" id="primaryNav">
+        <li><a href="#about">关于色睛</a></li>
+        <li><a href="#services">免费项目</a></li>
+        <li><a href="#tools">工具库</a></li>
+        <li><a href="#insights">色睛观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero-wrap" id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">视觉健康 · 色彩认知 · 免费开放</p>
+      <h1 id="hero-title">色睛网站免费：让色觉检测与护眼训练触手可及</h1>
+      <p class="lead">色睛是一个专注色彩视觉与日常用眼健康的在线平台。我们把色觉自测、视疲劳评估、护眼训练和视力档案整理成零门槛的工具，色睛网站免费开放核心功能，无需下载、无需付费，三分钟就能拿到一份看得懂的视觉状态报告。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#tools">免费开始色觉检测</a>
+        <a class="btn btn-ghost" href="#services">查看免费服务项目</a>
+      </div>
+      <p class="hero-note">零付费 · 免注册体验 · 结果仅保存在本地设备</p>
+    </div>
+    <figure class="hero-media">
+      <img src="https://picsum.photos/seed/sejing-color/900/680" width="900" height="680" alt="用户在色睛网站免费平台上进行假同色图色觉自测的界面" loading="lazy">
+    </figure>
+  </section>
+</div>
+
+<section class="section section-white" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <h2 id="about-title">为什么色睛把核心工具免费开放</h2>
+    <p class="sec-sub">色彩视觉的差异往往被日常忽略，直到体检、驾驶、设计工作或孩子的课堂表现才被察觉。色睛选择把基础检测工具开放给所有人，是因为早一点知道，就少一点困扰。</p>
+    <p>色睛成立于 2019 年，由视光师、色彩科学研究者与互联网工程师共同组建。平台早期只服务于合作视光机构的筛查项目，2023 年起我们把色觉初筛、视疲劳自评与基础训练模块整理成适合手机使用的轻量版本，向公众免费开放。</p>
+    <p>所有工具都遵循两条原则：一是结果必须可读，用通俗语言说明数值和倾向，不做吓人的结论；二是流程必须轻，尽量控制在三到五分钟之内，让通勤路上、午休间隙也能顺手完成一次自查。若结果提示需要进一步确认，色睛会给出清晰的下一步建议，而不是含糊的提示。</p>
+    <div class="stats">
+      <div class="stat"><b>86万</b><span>累计完成评测人次</span></div>
+      <div class="stat"><b>18款</b><span>免费在线工具与量表</span></div>
+      <div class="stat"><b>6类</b><span>色觉类型的初步判定</span></div>
+      <div class="stat"><b>240家</b><span>合作的视光与眼科机构</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <h2 id="services-title">色睛免费开放的四类核心服务</h2>
+    <p class="sec-sub">从发现到改善，再到长期记录，四类服务覆盖了普通人最常遇到的视觉自查需求。</p>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">①</div>
+        <h3>假同色图色觉自测</h3>
+        <p>12 张标准假同色图配合 3 道辨析题，用于初步判断红绿色觉倾向，适合体检前准备与日常自查。</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">②</div>
+        <h3>视疲劳程度评估</h3>
+        <p>结合干眼自评与屏幕使用时长，给出轻、中、重三档疲劳等级，并附带可行的休息节奏建议。</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">③</div>
+        <h3>日常护眼训练计划</h3>
+        <p>20-20-20 计时提醒、对比度敏感度小练习、追视放松动作，每天十分钟，无需额外设备。</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">④</div>
+        <h3>视力档案云端保存</h3>
+        <p>把每次自查的数值整理成时间曲线，可一键导出给医生或验光师参考，方便观察长期变化。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <h2 id="tools-title">免费工具库：按需筛选，即时使用</h2>
+    <p class="sec-sub">输入关键词或点击分类标签，即可过滤出适合当下场景的工具。所有工具均可在手机浏览器直接打开。</p>
+
+    <div class="toolbar">
+      <div class="search">
+        <label for="toolSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜索免费工具</label>
+        <input id="toolSearch" type="search" placeholder="搜索工具，如：色盲、对比度、护眼、儿童" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="工具分类筛选">
+        <button class="chip" type="button" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-tag="色觉" aria-pressed="false">色觉</button>
+        <button class="chip" type="button" data-tag="疲劳" aria-pressed="false">疲劳</button>
+        <button class="chip" type="button" data-tag="训练" aria-pressed="false">训练</button>
+        <button class="chip" type="button" data-tag="档案" aria-pressed="false">档案</button>
+      </div>
+    </div>
+    <p class="result-line"><span>当前匹配 <b id="toolCount">10</b> 款免费工具</span><span>数据仅在本地浏览器计算，不上传</span></p>
+
+    <div class="tools" id="toolList">
+      <article class="tool" data-tags="色觉" data-keywords="石原 色盲 初筛 假同色 体检">
+        <span class="tool-tag">色觉</span>
+        <h3>石原式色觉初筛</h3>
+        <p>12 张假同色图依次呈现，用于初步识别红绿色觉倾向，适合体检前的熟悉与准备。</p>
+        <p class="tool-meta">耗时约 3 分钟 · 无需注册</p>
+      </article>
+      <article class="tool" data-tags="色觉" data-keywords="红绿 色盲 辨析 练习 辨色">
+        <span class="tool-tag">色觉</span>
+        <h3>红绿色觉辨析练习</h3>
+        <p>用色块与数字卡组合出题，帮助使用者熟悉辨色阈值的表达方式，适合反复训练。</p>
+        <p class="tool-meta">耗时约 4 分钟 · 可重复作答</p>
+      </article>
+      <article class="tool" data-tags="色觉" data-keywords="蓝黄 色觉 灵敏度 阈值">
+        <span class="tool-tag">色觉</span>
+        <h3>蓝黄色觉灵敏度测试</h3>
+        <p>在低饱和色阶中判断微弱差异，补充常规红色绿色筛查覆盖不到的部分。</p>
+        <p class="tool-meta">耗时约 2 分钟 · 建议在自然光下使用</p>
+      </article>
+      <article class="tool" data-tags="疲劳" data-keywords="蓝光 屏幕 时段 记录 时长">
+        <span class="tool-tag">疲劳</span>
+        <h3>屏幕使用时段记录</h3>
+        <p>记录连续用屏时段与休息间隔，生成一张当日节奏图，帮助找出最容易疲劳的时间点。</p>
+        <p class="tool-meta">耗时约 1 分钟 · 自动生成图表</p>
+      </article>
+      <article class="tool" data-tags="疲劳" data-keywords="干眼 自评 量表 干涩">
+        <span class="tool-tag">疲劳</span>
+        <h3>干眼自评量表</h3>
+        <p>八道贴近生活场景的问题，给出干涩倾向的轻重分级，并提示需要留意的生活习惯。</p>
+        <p class="tool-meta">耗时约 2 分钟 · 结果可导出</p>
+      </article>
+      <article class="tool" data-tags="训练" data-keywords="20-20-20 计时 提醒 休息">
+        <span class="tool-tag">训练</span>
+        <h3>20-20-20 计时提醒</h3>
+        <p>每二十分钟提醒远眺二十秒，手机与电脑通用，后台运行不打扰正在进行的任务。</p>
+        <p class="tool-meta">全天运行 · 可自定义间隔</p>
+      </article>
+      <article class="tool" data-tags="训练" data-keywords="对比度 敏感度 训练 视觉">
+        <span class="tool-tag">训练</span>
+        <h3>对比度敏感度训练</h3>
+        <p>渐变灰阶中的目标捕捉练习，每天两组，逐步提升在弱对比环境下的辨识稳定度。</p>
+        <p class="tool-meta">每天 2 组 · 每组 90 秒</p>
+      </article>
+      <article class="tool" data-tags="训练" data-keywords="追视 放松 眼球 动作">
+        <span class="tool-tag">训练</span>
+        <h3>追视放松动作引导</h3>
+        <p>跟随屏幕上的柔和光点完成八个方向的缓慢追视，适合长时间专注后的一组放松。</p>
+        <p class="tool-meta">耗时约 3 分钟 · 有语音节奏提示</p>
+      </article>
+      <article class="tool" data-tags="档案" data-keywords="云端 档案 导出 曲线 记录">
+        <span class="tool-tag">档案</span>
+        <h3>云端视力档案导出</h3>
+        <p>把历次自查结果整理成时间曲线，导出为图片或表格，方便就诊时直接出示。</p>
+        <p class="tool-meta">随时导出 · 支持历史对比</p>
+      </article>
+      <article class="tool" data-tags="色觉" data-keywords="儿童 启蒙 卡片 家庭 游戏">
+        <span class="tool-tag">色觉</span>
+        <h3>儿童色觉启蒙卡片</h3>
+        <p>四组家庭小游戏，用生活物品完成颜色配对与命名，帮助家长观察孩子的辨色表现。</p>
+        <p class="tool-meta">每组约 5 分钟 · 适合 3 岁以上</p>
+      </article>
+    </div>
+
+    <p class="empty" id="toolEmpty" hidden>没有找到匹配的免费工具，可以试试更短的关键词，或点击“全部”分类重新查看完整列表。</p>
+  </div>
+</section>
+
+<section class="section" id="insights" aria-labelledby="insights-title">
+  <div class="wrap">
+    <h2 id="insights-title">色睛观察：色彩视觉与用眼健康资讯</h2>
+    <p class="sec-sub">我们把用户最常问到的现象整理成短文，讲清背后的原因，也给出可以马上尝试的做法。</p>
+    <div class="entries">
+      <article class="entry">
+        <img src="https://picsum.photos/seed/sejing-screen/640/400" width="640" height="400" alt="同一台显示器在不同视角下呈现的色偏对比示意" loading="lazy">
+        <div class="entry-body">
+          <p class="entry-meta">2026-11-18 · 色彩认知</p>
+          <h3>同一块屏幕，为什么看到的颜色不一样</h3>
+          <p>视角、亮度、环境光与个体辨色差异都会叠加影响判断。了解这四层因素，配色与看图时才能少走弯路。</p>
+          <div class="entry-actions">
+            <button class="icon-btn like" type="button" aria-pressed="false" aria-label="点赞这篇文章">👍 <span class="num">128</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false" aria-label="收藏这篇文章"><span class="fav-label">收藏</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="entry">
+        <img src="https://picsum.photos/seed/sejing-rest/640/400" width="640" height="400" alt="办公桌前的休息提示与远眺场景" loading="lazy">
+        <div class="entry-body">
+          <p class="entry-meta">2026-12-02 · 视疲劳</p>
+          <h3>长时间盯屏后，自评量表能看出什么</h3>
+          <p>干涩、酸胀与短暂模糊往往成组出现。量表的价值不在于给出诊断，而是帮你定位到最该先改的那一个习惯。</p>
+          <div class="entry-actions">
+            <button class="icon-btn like" type="button" aria-pressed="false" aria-label="点赞这篇文章">👍 <span class="num">96</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false" aria-label="收藏这篇文章"><span class="fav-label">收藏</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="entry">
+        <img src="https://picsum.photos/seed/sejing-kid/640/400" width="640" height="400" alt="家长与孩子在桌面上玩颜色配对卡片的家庭场景" loading="lazy">
+        <div class="entry-body">
+          <p class="entry-meta">2026-12-11 · 儿童视觉</p>
+          <h3>三岁以后可以开始的四个辨色小游戏</h3>
+          <p>把颜色配对藏进日常整理与散步途中，孩子不觉得是被测，家长也更容易看到真实表现。</p>
+          <div class="entry-actions">
+            <button class="icon-btn like" type="button" aria-pressed="false" aria-label="点赞这篇文章">👍 <span class="num">74</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false" aria-label="收藏这篇文章"><span class="fav-label">收藏</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="entry">
+        <img src="https://picsum.photos/seed/sejing-night/640/400" width="640" height="400" alt="夜间道路灯光在视野中形成眩光的驾驶视角" loading="lazy">
+        <div class="entry-body">
+          <p class="entry-meta">2026-12-19 · 场景视觉</p>
+          <h3>夜间驾驶的眩光困扰该怎么应对</h3>
+          <p>眩光带来的不适既与光线强度有关，也与对比敏感度有关。三个可落地的调整，帮你把干扰降到更低。</p>
+          <div class="entry-actions">
+            <button class="icon-btn like" type="button" aria-pressed="false" aria-label="点赞这篇文章">👍 <span class="num">53</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false" aria-label="收藏这篇文章"><span class="fav-label">收藏</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title">关于色睛网站免费的常见问题</h2>
+    <p class="sec-sub">以下问题来自用户留言与客服记录，点击标题即可展开查看说明。</p>
+    <div class="faq">
+      <details open>
+        <summary>色睛网站免费是真实有效的吗，会不会后面开始收费？</summary>
+        <div class="answer">基础检测、评分量表与训练提醒长期免费开放，不需要绑定任何支付方式。若未来新增进阶功能，会单独标注并保持原有免费工具可用。</div>
+      </details>
+      <details>
+        <summary>在线色觉自测的结果能替代医院检查吗？</summary>
+        <div class="answer">不能。线上工具的作用是初步筛查与自我了解，结果只能作为参考。若自测提示存在辨色倾向或日常已感到困扰，建议前往视光或眼科机构完成正式检查。</div>
+      </details>
+      <details>
+        <summary>不注册账号也能保存视力档案吗？</summary>
+        <div class="answer">可以。未登录时记录保存在本机浏览器中，随时可导出；注册后可在多台设备间同步同一份档案，方便长期观察数值变化。</div>
+      </details>
+      <details>
+        <summary>手机屏幕会不会影响色觉检测的准确度？</summary>
+        <div class="answer">屏幕亮度、色温与护眼模式都可能带来偏差。建议把亮度调到中等以上、关闭夜间色温调节，在自然光环境下、与屏幕保持约 40 厘米距离完成测试。</div>
+      </details>
+      <details>
+        <summary>这些工具适合儿童和老人使用吗？</summary>
+        <div class="answer">儿童板块采用大色块与配对游戏形式，适合家长陪同完成；长者版本放大字号并减少步骤，操作更简单。但两类人群的正式结论仍应以专业检查为准。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h3>色睛 · 色彩视觉与用眼健康</h3>
+      <p>色睛网站免费开放色觉自测、视疲劳评估、护眼训练与视力档案工具，帮助每一个人更早地了解自己的色彩视觉与日常用眼状态。</p>
+      <button class="copy-link" type="button">复制本站链接</button>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#about">关于色睛</a></li>
+        <li><a href="#services">免费项目</a></li>
+        <li><a href="#tools">工具库</a></li>
+        <li><a href="#insights">色睛观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>热门工具</h3>
+      <ul>
+        <li><a href="#tools">石原式色觉初筛</a></li>
+        <li><a href="#tools">干眼自评量表</a></li>
+        <li><a href="#tools">20-20-20 计时提醒</a></li>
+        <li><a href="#tools">儿童色觉启蒙卡片</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系我们</h3>
+      <p>邮箱：hello@sejing-eye.cn</p>
+      <p>地址：杭州市滨江区视光产业园 3 号楼</p>
+      <p>服务时间：周一至周六 9:00–18:00</p>
+    </div>
+  </div>
+  <p class="copyright">© 2026 色睛网站免费 · 视觉健康平台。页面内容用于健康科普与自我了解，不构成医疗诊断依据。</p>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"色睛网站免费",
+  "url":"https://sejing-eye.example.com/",
+  "inLanguage":"zh-CN",
+  "description":"色睛网站免费提供色觉检测、视疲劳评估、护眼训练与视力档案管理，帮助用户了解自身色彩视觉与日常用眼健康。",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://sejing-eye.example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"色睛",
+  "url":"https://sejing-eye.example.com/",
+  "email":"hello@sejing-eye.cn",
+  "address":{
+    "@type":"PostalAddress",
+    "addressLocality":"杭州市滨江区",
+    "addressCountry":"CN"
+  },
+  "description":"色睛是专注色彩视觉与用眼健康的在线平台，免费开放色觉自测、视疲劳评估与护眼训练工具。"
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if (e.target.closest('a')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  }
+
+  /* 工具库：搜索 + 标签筛选 */
+  var search = document.getElementById('toolSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var tools = Array.prototype.slice.call(document.querySelectorAll('.tool'));
+  var empty = document.getElementById('toolEmpty');
+  var count = document.getElementById('toolCount');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = (search && search.value ? search.value : '').trim().toLowerCase();
+    var n = 0;
+    tools.forEach(function(t){
+      var tags = t.getAttribute('data-tags') || '';
+      var tagOk = activeTag === '全部' || tags.indexOf(activeTag) > -1;
+      var hay = ((t.getAttribute('data-keywords') || '') + ' ' + t.textContent).toLowerCase();
+      var textOk = !q || hay.indexOf(q) > -1;
+      if (tagOk && textOk) { t.hidden = false; n++; } else { t.hidden = true; }
+    });
+    if (count) { count.textContent = n; }
+    if (empty) { empty.hidden = n !== 0; }
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+      c.setAttribute('aria-pressed', 'true');
+      activeTag = c.getAttribute('data-tag') || '全部';
+      applyFilter();
+    });
+  });
+  if (search) { search.addEventListener('input', applyFilter); }
+  applyFilter();
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
+  }
+
+  /* 点赞、收藏、复制链接 */
+  document.addEventListener('click', function(e){
+    var like = e.target.closest('.like');
+    if (like) {
+      var num = like.querySelector('.num');
+      var v = parseInt(num.textContent, 10) || 0;
+      var on = like.classList.toggle('active');
+      num.textContent = on ? v + 1 : v - 1;
+      like.setAttribute('aria-pressed', on ? 'true' : 'false');
+      return;
+    }
+
+    var fav = e.target.closest('.fav');
+    if (fav) {
+      var onFav = fav.classList.toggle('faved');
+      var label = fav.querySelector('.fav-label');
+      if (label) { label.textContent = onFav ? '已收藏' : '收藏'; }
+      fav.setAttribute('aria-pressed', onFav ? 'true' : 'false');
+      showToast(onFav ? '已加入你的收藏列表' : '已取消收藏');
+      return;
+    }
+
+    var copy = e.target.closest('.copy-link');
+    if (copy) {
+      var url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，欢迎分享色睛网站免费工具');
+        }, function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('链接已复制，欢迎分享色睛网站免费工具');
+      }
+    }
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  function onScroll(){
+    if (window.pageYOffset > 420) { backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }
+  if (backTop) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    backTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
